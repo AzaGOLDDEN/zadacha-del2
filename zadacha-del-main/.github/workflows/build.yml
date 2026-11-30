@@ -21,6 +21,10 @@ jobs:
       - run: |
           npx cap add android
           npx cap sync android
+          - name: Sync Capacitor
+     run: npx cap sync android
+   - name: Apply Widget Patch
+     run: python3 widget_patch/apply_widget.py
       - run: ./gradlew assembleDebug
         working-directory: android
       - uses: actions/upload-artifact@v4
