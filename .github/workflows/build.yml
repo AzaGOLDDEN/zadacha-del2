@@ -5,6 +5,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: zadacha-del-main
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,14 +20,14 @@ jobs:
       - run: npm install
       - run: |
           mkdir -p www
-          cp "$(ls index*.html | head -n 1)" www/index.html
+          if [ -f index.html ]; then cp index.html www/index.html; fi
       - run: |
           npx cap add android
           npx cap sync android
           python3 widget_patch/apply_widget.py
       - run: ./gradlew assembleDebug
-        working-directory: android
+        working-directory: zadacha-del-main/android
       - uses: actions/upload-artifact@v4
         with:
           name: Ishlar-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: zadacha-del-main/android/app/build/outputs/apk/debug/app-debug.apk
